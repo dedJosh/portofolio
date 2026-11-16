@@ -1,0 +1,515 @@
+/* =========================================================
+   Laman jurnal & skripsi — memakai token dari style.css
+   ========================================================= */
+
+/* ---------- page head ---------- */
+.page-head {
+  padding-top: clamp(112px, 16vh, 144px);
+  padding-bottom: 16px;
+}
+.page-head__title {
+  margin-top: 16px;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.page-head__lead {
+  margin: 12px 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+/* ---------- thesis summary ---------- */
+.thesis {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  margin-bottom: 16px;
+}
+.thesis__title {
+  margin: 16px 0 8px;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.3;
+}
+.thesis__case {
+  margin: 0 0 20px;
+  font: 400 0.8125rem/1.4 var(--f-mono);
+  color: var(--faint);
+}
+.thesis__main p:not(.thesis__case) {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.thesis__meta {
+  margin: 0;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+}
+.thesis__meta div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.thesis__meta div:last-child {
+  border-bottom: 0;
+}
+.thesis__meta dt {
+  font: 400 0.75rem/1.4 var(--f-mono);
+  color: var(--faint);
+}
+.thesis__meta dd {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+}
+
+/* ---------- lab diagram (the page's one rich moment) ---------- */
+.lab {
+  padding: 32px;
+  margin-bottom: 16px;
+}
+.lab__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.lab__head h3 {
+  font-size: 1.125rem;
+}
+.lab__head p {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.lab__flow {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr 24px 1.15fr 24px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.lab__col {
+  display: grid;
+  gap: 12px;
+}
+.lab__node {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--tile-2);
+}
+.lab__node strong {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.lab__node small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.lab__node code {
+  justify-self: start;
+  margin: 4px 0;
+  font-size: 0.75rem;
+}
+.lab__node--target {
+  border-color: var(--accent-line);
+}
+.lab__kicker {
+  font: 400 0.75rem/1.4 var(--f-mono);
+  color: var(--faint);
+}
+.lab__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font-size: 1.125rem;
+}
+.lab__configs {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.lab__config {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
+.lab__config div {
+  display: grid;
+}
+.lab__config strong {
+  font-size: 0.875rem;
+}
+.lab__config small {
+  font: 400 0.75rem/1.4 var(--f-mono);
+  color: var(--faint);
+}
+.lab__config--b {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.lab__tag {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  font: 500 0.75rem/1 var(--f-mono);
+  color: var(--muted);
+}
+.lab__config--b .lab__tag,
+.lab__tag--b {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- panels ---------- */
+.thesis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.thesis-grid--wide {
+  grid-template-columns: 1.4fr 1fr;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+.panel {
+  padding: 24px;
+  min-width: 0;
+}
+.panel__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.panel__title {
+  font-size: 1.125rem;
+  margin-bottom: 16px;
+}
+.panel__count {
+  font-size: 0.75rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.panel__foot {
+  margin: 16px 0 0;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+
+.questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: q;
+  display: grid;
+  gap: 16px;
+}
+.questions li {
+  counter-increment: q;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.questions li::before {
+  content: counter(q, decimal-leading-zero);
+  font: 400 0.75rem/1.9 var(--f-mono);
+  color: var(--faint);
+}
+
+/* ---------- steps ---------- */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.step:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.step__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  font: 400 0.6875rem/1 var(--f-mono);
+  color: var(--faint);
+  font-size: 0.6875rem;
+}
+.step__mark svg {
+  font-size: 1rem;
+  stroke-width: 2;
+}
+.step--done .step__mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.step--doing .step__mark {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+.step__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.step__body strong {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.step--todo .step__body strong {
+  color: var(--muted);
+}
+.step__body small {
+  color: var(--faint);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.step__status {
+  font-size: 0.75rem;
+  color: var(--faint);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.step--done .step__status {
+  color: var(--text);
+}
+.step--doing .step__status {
+  color: var(--accent-hover);
+}
+
+/* ---------- metrics ---------- */
+.metrics-wrap {
+  overflow-x: auto;
+}
+.metrics {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.metrics th,
+.metrics td {
+  padding: 16px 12px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.metrics thead th {
+  border-top: 0;
+  padding-top: 0;
+  font: 400 0.8125rem/1.4 var(--f-body);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.metrics thead .lab__tag {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  font-size: 0.6875rem;
+}
+.metrics th[scope="row"] {
+  padding-left: 0;
+  font-weight: 400;
+  width: 44%;
+}
+.metrics th[scope="row"] strong {
+  display: block;
+  font-weight: 500;
+}
+.metrics th[scope="row"] small {
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.metrics td {
+  font: 500 1.5rem/1 var(--f-display);
+  letter-spacing: -0.01em;
+}
+.metrics__empty {
+  color: var(--faint);
+  font-weight: 400;
+}
+.metrics__note {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* ---------- code ---------- */
+.codeblock {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line);
+  background: #070707;
+  font: 400 0.8125rem/1.7 var(--f-mono);
+  color: var(--muted);
+}
+.codeblock code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.codeblock .t {
+  color: var(--text);
+}
+.codeblock .a {
+  color: var(--faint);
+}
+.codeblock .s {
+  color: #c9c9ce;
+}
+.codeblock .hl-k .a,
+.codeblock .hl-k .s {
+  color: var(--accent-hover);
+}
+
+.outputs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+.outputs li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.outputs li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.outputs .mono {
+  font-size: 0.75rem;
+  color: var(--faint);
+  line-height: 1.9;
+}
+
+/* ---------- journal entries ---------- */
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.entry {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.entry__date {
+  font-size: 0.8125rem;
+  color: var(--faint);
+  padding-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.entry__body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+.entry__body p {
+  margin: 0 0 12px;
+  max-width: 44rem;
+  color: var(--muted);
+}
+.entry__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.entry__foot .link {
+  margin-left: 8px;
+  font-size: 0.875rem;
+}
+
+/* footer on this page is a single row */
+.footer__bottom {
+  border-top: 0;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .thesis,
+  .thesis-grid,
+  .thesis-grid--wide {
+    grid-template-columns: 1fr;
+  }
+  .thesis__meta {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .lab__flow {
+    grid-template-columns: 1fr;
+  }
+  .lab__arrow {
+    transform: rotate(90deg);
+    height: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .thesis,
+  .lab {
+    padding: 20px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 24px 0;
+  }
+  .step {
+    grid-template-columns: 28px 1fr;
+  }
+  .step__status {
+    grid-column: 2;
+    padding-top: 0;
+  }
+  .metrics td {
+    font-size: 1.25rem;
+  }
+}

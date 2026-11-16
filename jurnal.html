@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jurnal &amp; Skripsi — Abror Pratama Harahap</title>
+    <meta
+      name="description"
+      content="Catatan kerja Abror Pratama Harahap dan gambaran skripsi tentang efektivitas Wazuh dalam mendeteksi SSH user enumeration dengan rule bawaan dan rule kustom."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M9 22 14.5 9h3L23 22h-3.2l-1.1-2.8h-5.4L12.2 22Zm5.2-5.4h3.6L16 11.9Z' fill='%23ef233c'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css?v=6" />
+    <link rel="stylesheet" href="css/jurnal.css?v=6" />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+    <div class="bg" aria-hidden="true">
+      <div class="bg__grid"></div>
+      <div class="bg__vignette"></div>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a href="index.html" class="brand" aria-label="Beranda">
+          <span class="brand__mark">AP</span>
+          <span class="brand__name">A_Pratama</span>
+        </a>
+        <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="#skripsi" class="is-active">Skripsi</a>
+          <a href="#jurnal">Jurnal</a>
+          <a href="index.html#pencapaian">Pencapaian</a>
+          <a href="index.html#kontak">Kontak</a>
+        </nav>
+        <a href="index.html#kontak" class="btn btn--sm btn--primary nav__cta">Hubungi</a>
+        <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ PAGE HEAD ============ -->
+      <section class="page-head wrap">
+        <p class="hero__kicker" id="updated">Catatan kerja</p>
+        <h1 class="page-head__title">Jurnal &amp; tugas akhir</h1>
+        <p class="page-head__lead">
+          Apa yang sedang saya kerjakan, dari riset skripsi tentang deteksi serangan SSH sampai catatan
+          bug hunting dan belajar
+        </p>
+      </section>
+
+      <!-- ============ 01 SKRIPSI ============ -->
+      <section class="section wrap" id="skripsi">
+        <header class="section__head reveal">
+          <span class="eyebrow">01 / Skripsi</span>
+          <h2>Mendeteksi SSH user enumeration dengan Wazuh</h2>
+        </header>
+
+        <article class="thesis tile reveal">
+          <div class="thesis__main">
+            <span class="chip chip--solid">Proposal</span>
+            <h3 class="thesis__title">
+              Analisis Efektivitas Wazuh dalam Mendeteksi Serangan SSH User Enumeration Menggunakan Rule
+              Default dan Rule Kustom
+            </h3>
+            <p class="thesis__case">Studi kasus: PT Pembangunan Jaya Ancol Tbk</p>
+            <p>
+              Penyerang bisa memilah nama akun yang terdaftar di server hanya dari cara server merespons
+              permintaan login. Daftar akun itu lalu dipakai untuk menebak kata sandi secara lebih terarah.
+              Wazuh bisa mencatat percobaan login dengan nama yang tidak terdaftar, tapi satu peringatan
+              kegagalan login belum tentu berarti polanya dikenali sebagai enumerasi.
+            </p>
+            <p>
+              Skripsi ini membandingkan dua konfigurasi Wazuh terhadap serangan yang sama: ruleset bawaan
+              apa adanya, dan ruleset bawaan ditambah rule kustom yang mengorelasikan banyak nama pengguna
+              dari satu alamat IP. Keduanya diukur dengan detection rate, false positive rate, dan latensi
+              deteksi.
+            </p>
+          </div>
+          <dl class="thesis__meta">
+            <div><dt>Program</dt><dd>Skripsi Berdampak, Teknik Informatika</dd></div>
+            <div><dt>Kampus</dt><dd>STT Terpadu Nurul Fikri</dd></div>
+            <div><dt>Tahun</dt><dd>2026/2027</dd></div>
+            <div><dt>Serangan</dt><dd>CVE-2018-15473, Metasploit ssh_enumusers</dd></div>
+            <div><dt>Platform</dt><dd>Wazuh, OpenSSH 7.7p1, Ubuntu Server</dd></div>
+          </dl>
+        </article>
+
+        <!-- lab diagram -->
+        <div class="lab tile reveal" aria-label="Rancangan lab eksperimen">
+          <div class="lab__head">
+            <h3>Rancangan lab</h3>
+            <p>Semua pengujian berjalan di lingkungan virtual khusus penelitian, bukan di server produksi mitra</p>
+          </div>
+          <div class="lab__flow">
+            <div class="lab__col">
+              <div class="lab__node">
+                <span class="lab__kicker">Mesin penyerang</span>
+                <strong>Metasploit ssh_enumusers</strong>
+                <small>Malformed Packet, tempo cepat dan lambat</small>
+              </div>
+              <div class="lab__node">
+                <span class="lab__kicker">Pembanding</span>
+                <strong>Aktivitas SSH sah</strong>
+                <small>Skrip Bash dengan ssh, scp, dan sshpass</small>
+              </div>
+            </div>
+
+            <span class="lab__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+
+            <div class="lab__col">
+              <div class="lab__node lab__node--target">
+                <span class="lab__kicker">Server uji</span>
+                <strong>Ubuntu Server, OpenSSH 7.7p1</strong>
+                <small>Sengaja rentan CVE-2018-15473, hanya di lab</small>
+                <code>/var/log/auth.log</code>
+                <small>Dibaca oleh Wazuh agent</small>
+              </div>
+            </div>
+
+            <span class="lab__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+
+            <div class="lab__col">
+              <div class="lab__node">
+                <span class="lab__kicker">Wazuh manager</span>
+                <strong>Decoder sshd, lalu rule</strong>
+                <div class="lab__configs">
+                  <div class="lab__config">
+                    <span class="lab__tag">A</span>
+                    <div><strong>Ruleset bawaan</strong><small>0095-sshd_rules.xml</small></div>
+                  </div>
+                  <div class="lab__config lab__config--b">
+                    <span class="lab__tag">B</span>
+                    <div><strong>Bawaan + rule kustom</strong><small>local_rules.xml</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <span class="lab__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+
+            <div class="lab__col">
+              <div class="lab__node">
+                <span class="lab__kicker">Indexer dan dashboard</span>
+                <strong>Alert</strong>
+                <small>Dicocokkan dengan label dari rencana percobaan, yang disusun terpisah dari Wazuh</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- research questions + steps -->
+        <div class="thesis-grid">
+          <div class="tile panel reveal">
+            <h3 class="panel__title">Pertanyaan penelitian</h3>
+            <ol class="questions">
+              <li>
+                Bagaimana membangun pemantauan log berbasis Wazuh dan rule kustom yang bisa mengenali indikasi
+                enumerasi pengguna SSH di lingkungan uji
+              </li>
+              <li>
+                Seberapa berbeda efektivitas rule bawaan dan rule bawaan ditambah rule kustom, diukur dari
+                detection rate, false positive rate, dan latensi deteksi
+              </li>
+              <li>Apa keterbatasan deteksinya, dan saran konfigurasi apa yang bisa diberikan kepada mitra</li>
+            </ol>
+          </div>
+
+          <div class="tile panel reveal">
+            <div class="panel__row">
+              <h3 class="panel__title">Tahapan</h3>
+              <span class="panel__count mono" id="stepCount"></span>
+            </div>
+            <ol class="steps" id="steps"></ol>
+          </div>
+        </div>
+
+        <!-- metrics -->
+        <div class="tile panel reveal">
+          <div class="panel__row">
+            <h3 class="panel__title">Hasil yang akan diukur</h3>
+            <span class="panel__count mono" id="resultsNote">Diisi setelah eksperimen</span>
+          </div>
+          <div class="metrics-wrap">
+            <table class="metrics">
+              <thead>
+                <tr>
+                  <th scope="col">Metrik</th>
+                  <th scope="col"><span class="lab__tag">A</span> Ruleset bawaan</th>
+                  <th scope="col"><span class="lab__tag lab__tag--b">B</span> Bawaan + rule kustom</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+          <p class="metrics__note mono">
+            Detection rate = TP / (TP + FN) · False positive rate = FP / (FP + TN) · dihitung per episode
+          </p>
+        </div>
+
+        <!-- custom rule draft + outputs -->
+        <div class="thesis-grid thesis-grid--wide">
+          <div class="tile panel reveal">
+            <div class="panel__row">
+              <h3 class="panel__title">Draf rule kustom</h3>
+              <span class="panel__count mono">local_rules.xml</span>
+            </div>
+            <pre class="codeblock"><code><span class="t">&lt;group</span> <span class="a">name</span>=<span class="s">"local,syslog,sshd,"</span><span class="t">&gt;</span>
+  <span class="t">&lt;rule</span> <span class="a">id</span>=<span class="s">"100200"</span> <span class="a">level</span>=<span class="s">"5"</span><span class="t">&gt;</span>
+    <span class="t">&lt;if_sid&gt;</span>5710<span class="t">&lt;/if_sid&gt;</span>
+    <span class="t">&lt;description&gt;</span>SSH: percobaan autentikasi dengan nama
+                 pengguna yang tidak terdaftar<span class="t">&lt;/description&gt;</span>
+    <span class="t">&lt;mitre&gt;&lt;id&gt;</span>T1087<span class="t">&lt;/id&gt;&lt;/mitre&gt;</span>
+  <span class="t">&lt;/rule&gt;</span>
+  <span class="t">&lt;rule</span> <span class="a">id</span>=<span class="s">"100201"</span> <span class="a">level</span>=<span class="s">"10"</span> <span class="hl-k"><span class="a">frequency</span>=<span class="s">"8"</span> <span class="a">timeframe</span>=<span class="s">"120"</span></span><span class="t">&gt;</span>
+    <span class="t">&lt;if_matched_sid&gt;</span>100200<span class="t">&lt;/if_matched_sid&gt;</span>
+    <span class="t">&lt;same_source_ip /&gt;</span>
+    <span class="t">&lt;description&gt;</span>SSH user enumeration: banyak nama
+                 pengguna diuji dari satu alamat IP<span class="t">&lt;/description&gt;</span>
+    <span class="t">&lt;mitre&gt;&lt;id&gt;</span>T1087<span class="t">&lt;/id&gt;&lt;/mitre&gt;</span>
+  <span class="t">&lt;/rule&gt;</span>
+<span class="t">&lt;/group&gt;</span></code></pre>
+            <p class="panel__foot">Nilai frequency dan timeframe belum final, ditetapkan dari karakteristik log di uji pendahuluan</p>
+          </div>
+
+          <div class="tile panel reveal">
+            <h3 class="panel__title">Keluaran untuk mitra</h3>
+            <ul class="outputs">
+              <li><span class="mono">01</span>Rancangan pemantauan log SSH</li>
+              <li><span class="mono">02</span>Dokumentasi prasyarat log</li>
+              <li><span class="mono">03</span>Laporan perbandingan konfigurasi A dan B</li>
+              <li><span class="mono">04</span>Paket rule kustom Wazuh</li>
+            </ul>
+            <p class="panel__foot">
+              Proposal tidak mengklaim server mitra rentan terhadap CVE-2018-15473. Lingkungan rentan dibangun
+              khusus untuk eksperimen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 JURNAL ============ -->
+      <section class="section wrap" id="jurnal">
+        <header class="section__head section__head--row reveal">
+          <div>
+            <span class="eyebrow">02 / Jurnal</span>
+            <h2>Catatan kerja</h2>
+            <p>Diperbarui setiap ada progres, dari yang terbaru</p>
+          </div>
+        </header>
+        <div class="filters reveal" id="tagFilters" role="tablist" aria-label="Filter catatan"></div>
+        <ol class="entries" id="entries" aria-live="polite"></ol>
+        <p class="empty" id="entriesEmpty" hidden>Belum ada catatan di kategori ini</p>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="wrap footer__bottom">
+        <p>© <span id="year">2026</span> Abror Pratama Harahap · Hak cipta dilindungi</p>
+        <a href="#" class="to-top" aria-label="Kembali ke atas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="js/jurnal-data.js?v=6"></script>
+    <script src="js/site.js?v=6"></script>
+    <script src="js/jurnal.js?v=6"></script>
+  </body>
+</html>
